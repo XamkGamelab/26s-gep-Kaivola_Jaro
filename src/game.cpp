@@ -18,6 +18,10 @@
 #include "renderer/renderer2D.hpp"
 #include "renderer/texture.hpp"
 
+#include "core/game_object.hpp"
+#include "components/sprite.hpp"
+#include "components/test_component.hpp"
+
 #include "core/transform.hpp"
 #include "renderer/camera.hpp"
 #include "time/TimeManager.h"
@@ -77,8 +81,6 @@ auto gep::game::run() -> void
 	auto& input_system = input::input_system::instance();
 	renderer::renderer_2d renderer{};
 
-	glViewport(0, 0, window_width, window_height);
-
 	core::transform transform0{};
 	transform0.set_position({ -3.0f, 0.0f, 0.0f });
 
@@ -98,13 +100,39 @@ auto gep::game::run() -> void
 	auto& time_manager = time::Time::Instance();
 	float rotation_time = 0.0f;
 
+	
+	core::game_object Obj{};
+	auto value = Obj.add_component<components::sprite>();
+
+	auto* component = Obj.add_component<components::test_component>();
+	auto* retrieved = Obj.get_component<components::test_component>();
+
+	if (retrieved == component && retrieved != nullptr)
+	{
+		SDL_Log("Test component retrieved");
+	}
+
+	if (Obj.get_component<components::sprite>() == value)
+	{
+		SDL_Log("Sprite component retrieved");
+	}
+
+	if (component->get_owner() == &Obj)
+	{
+		SDL_Log("Owner is correct");
+	}
+	
+
 	bool is_running = true;
 	while (is_running)
 	{
 
 		time_manager.Tick();
+
 		const float delta_time = time_manager.GetDeltaTime();
 		input_system.update();
+
+		Obj.update(delta_time);
 
 		SDL_Event event;
 		while (SDL_PollEvent(&event))

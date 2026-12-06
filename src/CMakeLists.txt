@@ -4,10 +4,13 @@ add_executable(gep
 	game.cpp
 	input/input_system.cpp
 	time/TimeManager.cpp
+	core/component_interface.hpp
+	core/game_object.hpp
 	core/file_loader.hpp
 	renderer/shader.cpp
 	renderer/renderer2D.cpp
 	renderer/texture.cpp
+	components/sprite.hpp
 )
 
 target_compile_features(gep PRIVATE cxx_std_23)

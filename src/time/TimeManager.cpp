@@ -21,7 +21,9 @@ namespace gep::time
 		const std::chrono::duration<float> elapsed = currentTime - previousTime;
 		previousTime = currentTime;
 		deltaTime = std::min(elapsed.count(), 1.0f / 30.0f);
-		std::cout << deltaTime << "\n";
+
+		// Comment out to remove fps counter
+		//std::cout << deltaTime << "\n";
 	}
 
 	auto Time::GetDeltaTime() const noexcept -> float

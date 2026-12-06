@@ -39,7 +39,7 @@ namespace gep::renderer
 
 	private:
 
-		float width{ 1280.0f }, height{ 720.0f }, size{ 5.0f };
+		float width, height, size;
 		core::transform camera_transform{};
 
 		glm::mat4 projection_matrix{ 1.0f };
