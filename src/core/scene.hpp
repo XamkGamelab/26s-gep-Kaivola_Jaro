@@ -9,7 +9,7 @@
 
 namespace gep::core
 {
-    class [[nodiscard]] scene
+    class scene
     {
     public:
         scene(float width, float height, float size = 5.0f) : scene_camera(width, height, size)
@@ -19,37 +19,31 @@ namespace gep::core
 
         auto add_game_object() -> game_object*
         {
-            auto object = std::make_unique<game_object>();
-
-            auto* object_ptr = object.get();
-
-            game_objects.push_back(std::move(object));
-
-            return object_ptr;
+            objects.push_back(std::make_unique<game_object>());
+            return objects.back().get();
         }
 
         auto remove_game_object(game_object* object) -> void
         {
-            std::erase_if(game_objects,
-                [object](const auto& value)
+            std::erase_if(objects, [object](const auto& ptr)
                 {
-                    return value.get() == object;
+                    return ptr.get() == object;
                 });
         }
 
-        auto get_game_objects() const noexcept -> const std::vector<std::unique_ptr<game_object>>&
+        auto get_game_objects() const -> const std::vector<std::unique_ptr<game_object>>&
         {
-            return game_objects;
+            return objects;
         }
 
-        auto get_camera() noexcept -> renderer::camera&
+        auto get_camera() -> renderer::camera&
         {
             return scene_camera;
         }
 
         auto update(float delta_time) -> void
         {
-            for (auto& object : game_objects)
+            for (auto& object : objects)
             {
                 object->update(delta_time);
             }
@@ -59,22 +53,20 @@ namespace gep::core
         {
             std::vector<components::sprite*> sprites;
 
-            for (const auto& object : game_objects)
+            for (const auto& object : objects)
             {
-                auto* sprite = object->get_component<components::sprite>();
-
-                if (sprite != nullptr)
+                if (auto* sprite = object->get_component<components::sprite>())
                 {
                     sprites.push_back(sprite);
                 }
             }
 
-            std::stable_sort(sprites.begin(), sprites.end(), [](const auto* a, const auto* b)
-            {
-                return a->get_layer() < b->get_layer();
-            });
+            std::stable_sort(sprites.begin(), sprites.end(), [](auto* a, auto* b)
+                {
+                    return a->get_layer() < b->get_layer();
+                });
 
-            for (const auto* sprite : sprites)
+            for (auto* sprite : sprites)
             {
                 sprite->render(renderer, scene_camera);
             }
@@ -82,7 +74,6 @@ namespace gep::core
 
     private:
         renderer::camera scene_camera;
-
-        std::vector<std::unique_ptr<game_object>> game_objects;
+        std::vector<std::unique_ptr<game_object>> objects;
     };
 }

@@ -16,6 +16,7 @@ namespace gep::renderer
 		auto bind() const noexcept -> void;
 		auto clear() -> void;
 
+		auto set_vec4(const char* name, const glm::vec4& value) const noexcept -> void;
 		auto set_int(const char* name, int32_t value) const noexcept -> void;
 		auto set_mat4x4(const char* name, const glm::mat4x4& value) const noexcept -> void;
 

@@ -1,12 +1,25 @@
 #include "texture.hpp"
+#include <utility>
+#include <string>
+#include <SDL3/SDL_log.h>
 #include <glad/gl.h>
 #include <SDL3_image/SDL_image.h>
 
 namespace gep::renderer
 {
+	texture::texture()
+	{
+		const unsigned char pixels[] = { 255,255,255,255 };
+		glGenTextures(1, &id);
+		glBindTexture(GL_TEXTURE_2D, id);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+		width = height = 1;
+	}
 	texture::texture(std::string_view texture_path)
 	{
-		auto img_file = IMG_Load(texture_path.data());
+		auto img_file = IMG_Load(std::string(texture_path).c_str());
 		if (!img_file)
 		{
 			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Image failed to load: %s", SDL_GetError());
@@ -65,6 +78,7 @@ namespace gep::renderer
 		id = std::exchange(rhs.id, 0);
 		width = std::exchange(rhs.width, 0);
 		height = std::exchange(rhs.height, 0);
+		return *this;
 	}
 
 	auto texture::clear() noexcept -> void

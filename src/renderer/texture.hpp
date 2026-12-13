@@ -7,7 +7,7 @@ namespace gep::renderer
 	class [[nodiscard]] texture
 	{
 	public:
-		texture() = default;
+		texture();
 		texture(std::string_view texture_path);
 		~texture();
 

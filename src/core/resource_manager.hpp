@@ -8,76 +8,51 @@
 
 namespace gep::core
 {
-    class [[nodiscard]] resource_manager
+    class resource_manager
     {
     public:
-        auto get_texture(const std::string& path) -> std::shared_ptr<renderer::texture>
+        auto get_texture(const std::string& path) const -> std::shared_ptr<renderer::texture>
         {
             auto it = textures.find(path);
-
-            if (it != textures.end())
-            {
-                return it->second;
-            }
-
-            return nullptr;
+            return it == textures.end() ? nullptr : it->second;
         }
 
         auto load_texture(const std::string& path) -> std::shared_ptr<renderer::texture>
         {
-            if (auto existing = get_texture(path))
+            if (auto texture = get_texture(path))
+                return texture;
+
+            auto texture = std::make_shared<renderer::texture>(path);
+            if (!texture->get_id())
             {
-                return existing;
-            }
-
-            auto value = std::make_shared<renderer::texture>(path);
-
-            if (value->get_id() == 0)
-            {
-                SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Texture loading failed: %s", path.c_str());
-
+                SDL_Log("Texture failed: %s", path.c_str());
                 return nullptr;
             }
 
-            textures.emplace(path, value);
-
-            return value;
+            textures.emplace(path, texture);
+            return texture;
         }
 
-        auto get_shader(const std::string& vertex_path, const std::string& fragment_path) -> std::shared_ptr<renderer::shader>
+        auto get_shader(const std::string& vertex_path, const std::string& fragment_path) const -> std::shared_ptr<renderer::shader>
         {
-            auto key = vertex_path + "|" + fragment_path;
-            auto it = shaders.find(key);
-
-            if (it != shaders.end())
-            {
-                return it->second;
-            }
-
-            return nullptr;
+            auto it = shaders.find(vertex_path + "|" + fragment_path);
+            return it == shaders.end() ? nullptr : it->second;
         }
 
         auto load_shader(const std::string& vertex_path, const std::string& fragment_path) -> std::shared_ptr<renderer::shader>
         {
-            if (auto existing = get_shader(vertex_path, fragment_path))
+            if (auto shader = get_shader(vertex_path, fragment_path))
+                return shader;
+
+            auto shader = std::make_shared<renderer::shader>(vertex_path, fragment_path);
+            if (!shader->get_id())
             {
-                return existing;
-            }
-
-            auto value = std::make_shared<renderer::shader>(vertex_path, fragment_path);
-
-            if (value->get_id() == 0)
-            {
-                SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Shader loading failed: %s, %s", vertex_path.c_str(), fragment_path.c_str());
-
+                SDL_Log("Shader load failed");
                 return nullptr;
             }
 
-            auto key = vertex_path + "|" + fragment_path;
-
-            shaders.emplace(key, value);
-
-            return value;
+            shaders.emplace(vertex_path + "|" + fragment_path, shader);
+            return shader;
         }
 
     private:

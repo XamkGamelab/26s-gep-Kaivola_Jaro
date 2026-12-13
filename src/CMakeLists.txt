@@ -11,10 +11,11 @@ add_executable(gep
 	renderer/renderer2D.cpp
 	renderer/texture.cpp
 	components/sprite.hpp
-	core/level.hpp
-	components/sprite.hpp
 	components/enemy.hpp
 	components/tower.hpp
+	core/resource_manager.hpp
+	core/scene.hpp
+	core/level.hpp
 	core/wave_manager.hpp
 	core/ui.hpp
 )

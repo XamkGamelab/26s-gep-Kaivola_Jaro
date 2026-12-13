@@ -7,12 +7,12 @@
 
 namespace gep::core
 {
-	auto load_text_file(std::filesystem::path filepath) -> std::optional<std::string>
+	inline auto load_text_file(std::filesystem::path filepath) -> std::optional<std::string>
 	{
 		if (!std::filesystem::exists(filepath))
 		{
 			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,
-				"File ""%s"" does not exist", filepath.string());
+				"File ""%s"" does not exist", filepath.string().c_str());
 			return std::nullopt;
 		}
 
@@ -20,7 +20,7 @@ namespace gep::core
 		if (!ifs.is_open())
 		{
 			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,
-				"File ""%s"" cannot be opened", filepath.string());
+				"File ""%s"" cannot be opened", filepath.string().c_str());
 			return std::nullopt;
 		}
 

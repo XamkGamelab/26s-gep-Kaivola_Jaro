@@ -1,46 +1,52 @@
 #pragma once
-#include "../core/component_interface.hpp"
+#include <memory>
+#include <utility>
+#include "../core/game_object.hpp"
+#include "../renderer/renderer2D.hpp"
 
 namespace gep::components
 {
-    using component = core::component_interface;
-
-    class [[nodiscard]] sprite : public component
+    class sprite : public core::component_interface
     {
     public:
-        using component::component;
+        using core::component_interface::component_interface;
 
-
-        auto set_texture(std::shared_ptr<renderer::texture> value) -> void
+        auto set_texture(std::shared_ptr<renderer::texture> texture) -> void
         {
-            sprite_texture = std::move(value);
+            sprite_texture = std::move(texture);
         }
 
-        auto remove_texture() noexcept -> void
+        auto remove_texture() -> void
         {
             sprite_texture.reset();
         }
 
-        auto set_color(const glm::vec4& value) noexcept -> void
+        auto set_color(glm::vec4 value) -> void
         {
             color = value;
         }
 
-        auto set_size(const glm::vec2& value) noexcept -> void
+        auto set_size(glm::vec2 value) -> void
         {
             size = value;
         }
 
-        auto set_layer(int value) noexcept -> void
+        auto set_layer(int value) -> void
         {
             layer = value;
         }
 
-        auto get_layer() const noexcept -> int
+        auto get_layer() const -> int
         {
             return layer;
         }
 
+        auto render(const renderer::renderer_2d& renderer, const renderer::camera& camera) const -> void
+        {
+            auto transform = get_owner()->get_transform();
+            transform.set_scale(transform.get_scale() * glm::vec3{ size.x, size.y, 1.0f });
+            renderer.draw_quad(transform, sprite_texture.get(), camera, color);
+        }
 
     private:
         std::shared_ptr<renderer::texture> sprite_texture;
