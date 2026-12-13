@@ -22,8 +22,6 @@ namespace gep::time
 		previousTime = currentTime;
 		deltaTime = std::min(elapsed.count(), 1.0f / 30.0f);
 
-		// Comment out to remove fps counter
-		//std::cout << deltaTime << "\n";
 	}
 
 	auto Time::GetDeltaTime() const noexcept -> float

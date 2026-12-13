@@ -16,5 +16,6 @@ namespace gep
 	private:
 		SDL_Window* window_handle;
 		SDL_GLContextState* gl_context;
+		auto run_level() -> bool;
 	};
 }

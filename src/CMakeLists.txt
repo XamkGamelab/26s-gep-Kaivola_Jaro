@@ -11,6 +11,12 @@ add_executable(gep
 	renderer/renderer2D.cpp
 	renderer/texture.cpp
 	components/sprite.hpp
+	core/level.hpp
+	components/sprite.hpp
+	components/enemy.hpp
+	components/tower.hpp
+	core/wave_manager.hpp
+	core/ui.hpp
 )
 
 target_compile_features(gep PRIVATE cxx_std_23)

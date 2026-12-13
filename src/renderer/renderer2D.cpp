@@ -2,6 +2,7 @@
 #include "texture.hpp"
 #include "camera.hpp"
 #include "../core/transform.hpp"
+#include "../core/resource_manager.hpp"
 #include <glad/gl.h>
 #include <SDL3_image/SDL_image.h>
 #include <SDL3/SDL_surface.h>
@@ -9,9 +10,9 @@
 
 namespace gep::renderer
 {
-	renderer_2d::renderer_2d()
+	renderer_2d::renderer_2d(core::resource_manager& resources)
 	{
-		shader_program = shader{ "assets/shaders/vert.glsl", "assets/shaders/frag.glsl" };
+		shader_program = resources.load_shader("assets/shaders/vert.glsl", "assets/shaders/frag.glsl");
 		init_quad();
 	}
 
@@ -20,7 +21,6 @@ namespace gep::renderer
 		glDeleteVertexArrays(1, &vao);
 		glDeleteBuffers(1, &vbo);
 		glDeleteBuffers(1, &ebo);
-		shader_program.clear();
 	}
 
 	auto renderer_2d::clear() const noexcept -> void
@@ -30,14 +30,27 @@ namespace gep::renderer
 
 	auto renderer_2d::draw_quad(const core::transform& transform, const texture& tex, const camera& camera) const -> void
 	{
-		shader_program.bind();
-		tex.bind(0);
+		draw_quad(transform, &tex, camera, glm::vec4{ 1.0f });
+	}
 
-		shader_program.set_int("texture_0", 0);
+	auto renderer_2d::draw_quad(const core::transform& transform, const texture* tex, const camera& camera, const glm::vec4& color) const -> void
+	{
+		if (!shader_program)
+			return;
 
-		shader_program.set_mat4x4("u_projection", camera.get_projection_matrix());
-		shader_program.set_mat4x4("u_view", camera.get_view_matrix());
-		shader_program.set_mat4x4("u_model", transform.get_model_matrix());
+		shader_program->bind();
+
+		if (tex != nullptr)
+			tex->bind(0);
+		else
+			white_texture.bind(0);
+
+		shader_program->set_int("texture_0", 0);
+		shader_program->set_vec4("u_color", color);
+
+		shader_program->set_mat4x4("u_projection", camera.get_projection_matrix());
+		shader_program->set_mat4x4("u_view", camera.get_view_matrix());
+		shader_program->set_mat4x4("u_model", transform.get_model_matrix());
 
 		glBindVertexArray(vao);
 

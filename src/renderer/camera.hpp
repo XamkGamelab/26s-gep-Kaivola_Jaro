@@ -9,8 +9,7 @@ namespace gep::renderer
 	{
 	public:
 
-		camera(float width, float height, float size = 5.0f)
-			: width(width), height(height), size(size)
+		camera(float width, float height, float size = 5.0f) : width(width), height(height), size(size)
 		{
 			resolve_projection_matrix();
 		}
@@ -48,8 +47,7 @@ namespace gep::renderer
 		{
 			const float half_height = size;
 			const float half_width = half_height * (width / height);
-			projection_matrix = glm::ortho(-half_width, half_width,
-				-half_height, half_height, -1.0f, 1.0f);
+			projection_matrix = glm::ortho(-half_width, half_width, -half_height, half_height, -1.0f, 1.0f);
 		}
 
 	};

@@ -9,8 +9,7 @@ namespace gep::renderer
 		auto img_file = IMG_Load(texture_path.data());
 		if (!img_file)
 		{
-			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,
-				"Image failed to load: %s", SDL_GetError());
+			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Image failed to load: %s", SDL_GetError());
 			return;
 		}
 
@@ -18,8 +17,7 @@ namespace gep::renderer
 		SDL_DestroySurface(img_file);
 		if (!rgba_file)
 		{
-			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,
-				"Image format conversion failed: %s", SDL_GetError());
+			SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Image format conversion failed: %s", SDL_GetError());
 			return;
 		}
 
@@ -31,10 +29,7 @@ namespace gep::renderer
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-		glTexImage2D(
-			GL_TEXTURE_2D, 0, GL_RGBA,
-			rgba_file->w, rgba_file->h, 0,
-			GL_RGBA, GL_UNSIGNED_BYTE, rgba_file->pixels);
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, rgba_file->w, rgba_file->h, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba_file->pixels);
 
 		width = rgba_file->w;
 		height = rgba_file->h;
@@ -53,11 +48,10 @@ namespace gep::renderer
 		glBindTexture(GL_TEXTURE_2D, id);
 	}
 
-	texture::texture(texture&& rhs) noexcept
-		: id(std::exchange(rhs.id, 0)),
-		width(std::exchange(rhs.width, 0)),
-		height(std::exchange(rhs.height, 0))
-	{}
+	texture::texture(texture&& rhs) noexcept : id(std::exchange(rhs.id, 0)), width(std::exchange(rhs.width, 0)), height(std::exchange(rhs.height, 0))
+	{
+	
+	}
 
 	texture& texture::operator=(texture&& rhs) noexcept
 	{

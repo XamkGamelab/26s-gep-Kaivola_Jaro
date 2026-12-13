@@ -42,10 +42,6 @@ namespace gep::renderer
 		{
 			int32_t log_length;
 			glGetProgramiv(id, GL_INFO_LOG_LENGTH, &log_length);
-			std::string log = std::string((std::size_t)log_length, ' ');
-			glGetProgramInfoLog(id, log_length, nullptr, &log[0]);
-			SDL_LogError(SDL_LOG_CATEGORY_GPU,
-				"Shader program linking failed: %s", log.c_str());
 		}
 
 		glDeleteShader(vertexShader);
@@ -125,8 +121,7 @@ namespace gep::renderer
 		glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &log_length);
 		std::string log = std::string((std::size_t)log_length, ' ');
 		glGetShaderInfoLog(shader, log_length, nullptr, &log[0]);
-		SDL_LogError(SDL_LOG_CATEGORY_GPU,
-			"Frag shader compile failed: %s", log.c_str());
+		SDL_LogError(SDL_LOG_CATEGORY_GPU, "Frag shader compile failed: %s", log.c_str());
 
 		return false;
 	}
@@ -136,8 +131,7 @@ namespace gep::renderer
 		location = glGetUniformLocation(id, name);
 		if (location < 0)
 		{
-			SDL_LogError(SDL_LOG_CATEGORY_GPU,
-				"Shader %i could not find uniform ""%s""", id, name);
+			SDL_LogError(SDL_LOG_CATEGORY_GPU, "Shader %i could not find uniform ""%s""", id, name);
 			return false;
 		}
 
